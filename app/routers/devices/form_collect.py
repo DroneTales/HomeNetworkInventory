@@ -110,39 +110,52 @@ def _collect_ports(form) -> list[dict]:
 
     return result
 
-def _collect_wifi_networks(form) -> list[dict]:
-    ids = form.getlist("wifi_id")
-    ssids = form.getlist("wifi_ssid")
-    iface_ids = form.getlist("wifi_interface_id")
-    encryptions = form.getlist("wifi_encryption")
-    passwords = form.getlist("wifi_password")
-    guests = form.getlist("wifi_is_guest")
-    mac_filter_modes = form.getlist("wifi_mac_filter")
-    mac_filter_data = form.getlist("wifi_mac_filter_data")
+def _iter_rows(form, marker: str):
+    """Split the submitted form into rows, using `marker` as the row anchor.
 
+    A browser omits an unchecked checkbox from the payload entirely, so rows
+    cannot be matched by their position in a per-field list: one unchecked box
+    shifts every index that follows. Each row starts with an always-submitted
+    hidden field (`marker`) and the payload keeps the DOM order, so grouping by
+    that field stays correct no matter which boxes are checked.
+    """
+    row = None
+    for key, value in form.multi_items():
+        if key == marker:
+            if row is not None:
+                yield row
+            row = {}
+        if row is not None:
+            row.setdefault(key, []).append(value)
+    if row is not None:
+        yield row
+
+
+def _field(row, name: str, default: str = "") -> str:
+    values = row.get(name)
+    return values[0] if values else default
+
+
+def _checkbox(row, name: str) -> bool:
+    return name in row
+
+
+def _collect_wifi_networks(form) -> list[dict]:
     result = []
-    for i, ssid in enumerate(ssids):
-        ssid = (ssid or "").strip()
+    for row in _iter_rows(form, "wifi_id"):
+        ssid = _field(row, "wifi_ssid").strip()
         if not ssid:
             continue
 
-        item_id = to_int(ids[i] if i < len(ids) else None)
-        interface_id = (iface_ids[i] if i < len(iface_ids) else "").strip() or None
-        encryption = (encryptions[i] if i < len(encryptions) else "").strip() or None
-        password = (passwords[i] if i < len(passwords) else "").strip() or None
-        guest = (guests[i] if i < len(guests) else "") == "on"
-        mac_filter = to_int(mac_filter_modes[i] if i < len(mac_filter_modes) else "0") or 0
-        raw_filters = mac_filter_data[i] if i < len(mac_filter_data) else ""
-
         result.append({
-            "id": item_id,
+            "id": to_int(_field(row, "wifi_id") or None),
             "ssid": ssid,
-            "interface_id": interface_id,
-            "encryption": encryption,
-            "password": password,
-            "is_guest": guest,
-            "mac_filter": mac_filter,
-            "mac_filters": _parse_mac_filter_data(raw_filters),
+            "interface_id": _field(row, "wifi_interface_id").strip() or None,
+            "encryption": _field(row, "wifi_encryption").strip() or None,
+            "password": _field(row, "wifi_password").strip() or None,
+            "is_guest": _checkbox(row, "wifi_is_guest"),
+            "mac_filter": to_int(_field(row, "wifi_mac_filter", "0")) or 0,
+            "mac_filters": _parse_mac_filter_data(_field(row, "wifi_mac_filter_data")),
         })
 
     return result
@@ -243,60 +256,33 @@ def _collect_services(form) -> list[dict]:
     return result
 
 def _collect_port_forwards(form) -> list[dict]:
-    ids = form.getlist("pf_id")
-    ext_starts = form.getlist("pf_external_start")
-    ext_ends = form.getlist("pf_external_end")
-    protocols = form.getlist("pf_protocol")
-    target_types = form.getlist("pf_target_type")
-    internal_device_ids = form.getlist("pf_internal_device_id")
-    internal_ip_manual_list = form.getlist("pf_internal_ip_manual")
-    internal_starts = form.getlist("pf_internal_start")
-    internal_ends = form.getlist("pf_internal_end")
-    descriptions = form.getlist("pf_description")
-    nat_loopbacks = form.getlist("pf_nat_loopback")
-
-    active_flags = set()
-    for idx, v in enumerate(form.getlist("pf_is_active")):
-        if v == "on":
-            active_flags.add(idx)
-    active_by_id = {}
-    for idx, item_id in enumerate(ids):
-        if item_id and item_id.strip() and idx in active_flags:
-            active_by_id[item_id.strip()] = True
-
-    max_len = max(len(ext_starts), len(ids))
     result = []
-    for i in range(max_len):
-        ext_start = (ext_starts[i] if i < len(ext_starts) else "").strip()
-        ext_end = (ext_ends[i] if i < len(ext_ends) else "").strip()
+    for row in _iter_rows(form, "pf_id"):
+        ext_start = _field(row, "pf_external_start").strip()
+        ext_end = _field(row, "pf_external_end").strip()
         if not ext_start and not ext_end:
             continue
 
-        item_id = to_int(ids[i] if i < len(ids) else None)
-        target_type = (target_types[i] if i < len(target_types) else "device").strip().lower()
-        internal_device_id = to_int(internal_device_ids[i] if i < len(internal_device_ids) else None)
-        internal_ip_manual = (internal_ip_manual_list[i] if i < len(internal_ip_manual_list) else "").strip() or None
+        target_type = _field(row, "pf_target_type", "device").strip().lower() or "device"
+        internal_device_id = to_int(_field(row, "pf_internal_device_id") or None)
+        internal_ip_manual = _field(row, "pf_internal_ip_manual").strip() or None
 
         if target_type == "ip":
             internal_device_id = None
         else:
             internal_ip_manual = None
 
-        is_active = (
-            active_by_id.get(str(item_id), False) if item_id else i in active_flags
-        )
-
         result.append({
-            "id": item_id,
+            "id": to_int(_field(row, "pf_id") or None),
             "external_port_start": ext_start,
             "external_port_end": ext_end,
-            "protocol": (protocols[i] if i < len(protocols) else PF_PROTOCOL_TCP).strip().lower(),
+            "protocol": _field(row, "pf_protocol", PF_PROTOCOL_TCP).strip().lower() or PF_PROTOCOL_TCP,
             "internal_device_id": internal_device_id,
             "internal_ip_manual": internal_ip_manual,
-            "internal_port_start": (internal_starts[i] if i < len(internal_starts) else "").strip(),
-            "internal_port_end": (internal_ends[i] if i < len(internal_ends) else "").strip(),
-            "description": (descriptions[i] if i < len(descriptions) else "").strip() or None,
-            "nat_loopback": (nat_loopbacks[i] if i < len(nat_loopbacks) else "None").strip() or "None",
-            "is_active": is_active,
+            "internal_port_start": _field(row, "pf_internal_start").strip(),
+            "internal_port_end": _field(row, "pf_internal_end").strip(),
+            "description": _field(row, "pf_description").strip() or None,
+            "nat_loopback": _field(row, "pf_nat_loopback", "None").strip() or "None",
+            "is_active": _checkbox(row, "pf_is_active"),
         })
     return result
