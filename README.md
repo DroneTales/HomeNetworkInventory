@@ -1,5 +1,12 @@
 # Home Network Inventory
 
+![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue)
+![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
+![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
+![Database: SQLite](https://img.shields.io/badge/database-SQLite-003B57)
+![Platform: Raspberry Pi](https://img.shields.io/badge/platform-Raspberry%20Pi-C51A4A)
+![Version: 0.1.8](https://img.shields.io/badge/version-0.1.8-success)
+
 A self-hosted web application for tracking devices on a home network. It stores
 information about devices, their network interfaces, IP addresses, Wi-Fi
 networks, physical ports, credentials, services, and connections between
