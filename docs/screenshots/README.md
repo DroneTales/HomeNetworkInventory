@@ -6,6 +6,17 @@ referenced from the top-level `README.md` and from this file.
 Recommended format: PNG, aspect ratio ~16:9, width ~1600 px. Keep file size
 under ~500 KB each; use an image optimiser if needed.
 
+## Refresh needed (0.1.8 UI)
+
+Screenshots taken before 2026-11-26 show the pre-0.1.8 interface and must be
+re-captured. Refreshed on 2026-12-15: `02-devices-list.png`,
+`03-device-view.png`, `04-device-edit.png`, `05-connections.png`,
+`06-connections-new.png`, `07-topology.png`, `21-users-list.png`,
+`22-user-homes.png`, `23-profile.png`, `24-help.png`,
+`30-mobile-devices.png`, `31-mobile-choose-home.png`, `32-dark-theme.png`.
+All refreshed as of 2026-12-15. `01-login.png` is intentionally kept in Russian
+(left as captured). `11-home-form.png` and `20-reference.png` can stay.
+
 ## Required for README
 
 | File | What to capture |
@@ -26,6 +37,16 @@ under ~500 KB each; use an image optimiser if needed.
 | `05-connections.png` | The connections list (see above) |
 | `06-connections-new.png` | The "Add connection" form with device/port pickers |
 | `07-topology.png` | The topology graph (see above) |
+
+## New features
+
+| File | What to capture |
+|---|---|
+| `08-port-forwarding.png` | The **Port forwarding** block of a device page (a modem with several rules): protocol, target device, internal ports, NAT loopback, and the Active column |
+| `09-incoming-forwards.png` | The device page of a host that is the target of another device's rule, with the **incoming forwards** block visible |
+| `13-backup-restore.png` | The "Choose a home" page with the Export / Import buttons (optionally with the import dialog open) |
+| `14-wifi-mac-filter.png` | A Wi-Fi network row in the device form with the guest checkbox and the MAC filter mode (whitelist) with its device list |
+| `25-icon-picker.png` | The icon picker modal in Reference → Device types, with the icon grid and search field |
 
 ## Homes
 
