@@ -18,6 +18,8 @@ with its own isolated inventory.
 Designed to be simple enough for a home lab, but structured enough to keep the
 inventory clean and searchable.
 
+<img width="1280" height="640" alt="Home Network Inventory" src=".github/social-preview.png" />
+
 ---
 
 ## Features
@@ -284,6 +286,8 @@ HomeNetworkInventory/
 │   ├── templates/          # Jinja2 templates
 │   ├── static/             # CSS, JS and the device icon font
 │   └── locales/            # Translation files (en.json, ru.json)
+├── .github/
+│   └── social-preview.png  # GitHub social preview image
 ├── docs/                   # Deployment guide, example configs, screenshots
 ├── icons/                  # SVG sources and the font build script
 ├── requirements.txt
