@@ -33,6 +33,9 @@ class Site(Base):
 
     locations: Mapped[list["Location"]] = relationship(back_populates="site")
     networks: Mapped[list["Network"]] = relationship(back_populates="site")
+    ip_ranges: Mapped[list["IpRange"]] = relationship(
+        back_populates="site", passive_deletes=True
+    )
     devices: Mapped[list["Device"]] = relationship(back_populates="site")
     user_sites: Mapped[list["UserSite"]] = relationship(
         back_populates="site", cascade="all, delete-orphan"

@@ -81,7 +81,7 @@
     <p>A <strong>device type icon</strong> is shown next to the hostname — it is configured in the device type reference (section 9. Reference).</p>
     <p>The <strong>Export</strong> button (next to <strong>Add device</strong>) exports the data to Excel (<code>.xlsx</code>) or a CSV archive (<code>.zip</code>). The XLSX has two sheets — "Devices" and "Connections"; the CSV archive has two files. Rows follow the current list sort order, and IP/MAC addresses are placed on separate lines within a cell.</p>
 
-    <p><strong>Status badges.</strong> Under the hostname, on a second line, small coloured badges summarise the device at a glance (hover for a tooltip):</p>
+    <p><strong>Status badges.</strong> Under the device name, on a second line, small coloured badges summarise the device at a glance (hover for a tooltip):</p>
     <ul>
         <li><i class="fa-solid fa-network-wired"></i> — the device is a DHCP server.</li>
         <li><i class="fa-solid fa-plug"></i> with a number — number of physical ports (shown when more than one).</li>
@@ -89,7 +89,7 @@
         <li><i class="fa-solid fa-right-to-bracket"></i> — the device has incoming port forwards.</li>
         <li><i class="fa-solid fa-server"></i> with a number — number of services running on the device.</li>
     </ul>
-    <p>If a device has no badges, an empty line of the same height is reserved so that rows stay aligned.</p>
+    <p>Below the badges (or right under the name when there are no badges), the device hostname is shown in a smaller muted font.</p>
 
     <p><strong>IP addresses.</strong> All addresses of the device are listed, one per line. Each address carries a short type tag on the right:</p>
     <ul>
@@ -348,6 +348,7 @@
     <ul>
         <li><strong>Locations</strong> — rooms (Living room, Bedroom, Kitchen, Rack). Each home has its own set. Identical names in different homes are allowed.</li>
         <li><strong>Networks</strong> — subnets of the home with address, mask, VLAN. Each home has its own.</li>
+        <li><strong>IP Ranges</strong> — a free-form notepad for address ranges: a name, a start IP and an end IP. Ranges must not overlap each other; they are not linked to devices or networks and are not exported.</li>
     </ul>
 
     <p><strong>Global — admin only</strong> (shared across all homes):</p>
@@ -361,7 +362,7 @@
     <p><strong>Important:</strong></p>
     <ul>
         <li>Deletion is not possible if devices reference the entry. A red banner explains this.</li>
-        <li>Location and Network names are unique <em>within a home</em>; other lists are global.</li>
+        <li>Location, Network, and IP Range names are unique <em>within a home</em>; other lists are global.</li>
     </ul>
 </section>
 

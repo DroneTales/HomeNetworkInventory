@@ -5,7 +5,7 @@
 ![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
 ![Database: SQLite](https://img.shields.io/badge/database-SQLite-003B57)
 ![Platform: Raspberry Pi](https://img.shields.io/badge/platform-Raspberry%20Pi-C51A4A)
-![Version: 0.1.8](https://img.shields.io/badge/version-0.1.8-success)
+![Version: 0.1.9](https://img.shields.io/badge/version-0.1.9-success)
 
 A self-hosted web application for tracking devices on a home network. It stores
 information about devices, their network interfaces, IP addresses, Wi-Fi
@@ -81,11 +81,13 @@ inventory clean and searchable.
   logical links are edges, and Wi-Fi relations are shown by badges. A click on
   a device opens a side panel with its ports, interfaces and IP addresses; the
   layout can be rearranged and saved per home.
-- **Reference** — locations and networks per home, editable by any user with
-  `Can edit`. Global lists (device types, vendors, models, credential types)
-  are shared across all homes and can only be changed by admins. Each device
-  type has a custom icon, chosen from a built-in set in the device type form.
-  Full CRUD with reference-integrity checks.
+- **Reference** — locations, networks, and **IP Ranges** per home, editable by
+  any user with `Can edit`. IP Ranges is a free-form notepad of address ranges
+  (name, start IP, end IP; ranges must not overlap and are not linked to
+  devices or networks). Global lists (device types, vendors, models,
+  credential types) are shared across all homes and can only be changed by
+  admins. Each device type has a custom icon, chosen from a built-in set in the
+  device type form. Full CRUD with reference-integrity checks.
 - **Users** — multi-user with three independent permission flags for
   non-admin users, plus a switch for their own password:
   - `Can edit` — create, edit, delete devices and connections
@@ -224,7 +226,8 @@ automatically and stored in `data/settings.json` (mode 0600).
 3. Sign in with `Admin` / `Admin`.
 4. You will be forced to change the password.
 5. Create your first home on the **Choose a home** page.
-6. Inside the home, populate **Reference** — locations and networks. Add
+6. Inside the home, populate **Reference** — locations and networks (and,
+   if useful, IP Ranges). Add
    global reference data once (device types, vendors, models, credential
    types) — it is shared across all homes.
 7. Start adding devices. In the device form, interfaces are grouped by

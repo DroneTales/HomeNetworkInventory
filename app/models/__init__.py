@@ -15,6 +15,7 @@ from app.models.device_type import DeviceType
 from app.models.dhcp_pool import DhcpPool
 from app.models.interface import Interface
 from app.models.ip_address import IPAddress
+from app.models.ip_range import IpRange
 from app.models.location import Location
 from app.models.mac_filter import MacFilter
 from app.models.model import Model
@@ -37,6 +38,7 @@ __all__ = [
     "DeviceType",
     "DhcpPool",
     "IPAddress",
+    "IpRange",
     "Interface",
     "Location",
     "MacFilter",

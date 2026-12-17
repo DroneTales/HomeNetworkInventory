@@ -36,6 +36,16 @@
             </div>
         </a>
     </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <a href="/reference/ip-ranges" class="card text-decoration-none h-100 info-card section-basic">
+            <div class="card-body">
+                <h5 class="card-title mb-1">
+                    <i class="fa-solid fa-arrows-left-right me-1 text-primary"></i>{{ t('reference.title.ip_ranges') }}
+                </h5>
+                <p class="card-text text-muted small mb-0">{{ t('reference.index.ip_ranges_desc') }}</p>
+            </div>
+        </a>
+    </div>
 
     {# ---------- Global (admin only) ---------- #}
     {% if current_user.role == 'admin' %}
