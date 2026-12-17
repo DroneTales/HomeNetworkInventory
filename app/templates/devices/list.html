@@ -118,12 +118,19 @@
         {% for row in rows %}
         {% set d = row.device %}
         <tr class="{% if not d.is_active %}text-muted{% endif %}">
-            <td>
+            <td data-sort-value="{{ d.human_readable_name or '' }}">
                 <a href="/devices/{{ d.id }}" class="text-decoration-none">{{ d.human_readable_name or '' }}</a>
                 {% if not d.is_active %}
                 <span class="badge bg-secondary ms-1">{{ t('common.inactive') }}</span>
                 {% endif %}
+                {% set f = row.flags %}
+                {% set has_badges = f.dhcp or f.ports > 1 or f.pf_out or f.pf_in or f.services > 0 or f.wifi_ap %}
+                {% if has_badges %}
                 {{ dev_badges(row.flags) }}
+                {% endif %}
+                {% if d.hostname %}
+                <div class="small text-muted">{{ d.hostname }}</div>
+                {% endif %}
             </td>
             <td>{{ dash(d.description) }}</td>
             <td>{{ d.device_type.name if d.device_type else '—' }}</td>
@@ -183,6 +190,9 @@
                 <span class="badge bg-secondary ms-1">{{ t('common.inactive') }}</span>
                 {% endif %}
             </h5>
+            {% if d.hostname %}
+            <div class="small text-muted mb-1">{{ d.hostname }}</div>
+            {% endif %}
             {% if d.description %}
             <p class="card-subtitle mb-2 text-muted small">{{ d.description }}</p>
             {% endif %}
