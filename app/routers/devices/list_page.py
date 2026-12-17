@@ -18,7 +18,7 @@ from app.database import get_db
 from app.models.device import Device
 from app.models.site import Site
 from app.models.user import User
-from app.routers.devices.base import router
+from app.routers.devices.base import router, sort_interfaces_by_type
 
 @router.get("")
 def list_devices(
@@ -47,7 +47,7 @@ def list_devices(
         ips = []
         gateway = None
         lines = []
-        for iface in d.interfaces:
+        for iface in sort_interfaces_by_type(d.interfaces):
             if iface.ip_addresses:
                 for ip in iface.ip_addresses:
                     ips.append(ip)

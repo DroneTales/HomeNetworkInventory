@@ -9,7 +9,7 @@
 
 from fastapi import APIRouter
 
-from app.core.constants import ROLE_ADMIN
+from app.core.constants import ROLE_ADMIN, iface_type_rank
 from app.models.user import User
 
 router = APIRouter(prefix="/devices", tags=["devices"])
@@ -30,6 +30,13 @@ def _ip_to_int(ip: str | None) -> int | None:
             return None
         n = (n << 8) | v
     return n
+
+def sort_interfaces_by_type(interfaces):
+    """Sort interfaces by their type order (then by name), for display."""
+    return sorted(
+        interfaces,
+        key=lambda iface: (iface_type_rank(iface.type), (iface.name or "").lower()),
+    )
 
 def _can_view_passwords(user: User) -> bool:
     return user.role == ROLE_ADMIN or user.can_view_passwords

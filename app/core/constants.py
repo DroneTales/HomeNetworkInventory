@@ -42,6 +42,21 @@ VALID_IFACE_TYPES = {
     IFACE_TYPE_TR069,
 }
 
+# Display order of interface types in the devices list and on the device page.
+IFACE_TYPE_ORDER = {
+    IFACE_TYPE_ETHERNET: 0,
+    IFACE_TYPE_WIFI_AP: 1,
+    IFACE_TYPE_WIFI: 2,
+    IFACE_TYPE_VOIP: 3,
+    IFACE_TYPE_TR069: 4,
+    IFACE_TYPE_PORT: 5,
+    IFACE_TYPE_VIRTUAL: 6,
+    IFACE_TYPE_WAN: 7,
+}
+
+def iface_type_rank(iface_type: str | None) -> int:
+    return IFACE_TYPE_ORDER.get(iface_type or "", len(IFACE_TYPE_ORDER))
+
 VALID_BANDS = {"2.4", "5", "6"}
 
 MAC_FILTER_DISABLED = 0

@@ -17,7 +17,7 @@ from app.database import get_db
 from app.models.device import Device
 from app.models.site import Site
 from app.models.user import User
-from app.routers.devices.base import _ip_to_int, _device_mac_for_wifi
+from app.routers.devices.base import _ip_to_int, _device_mac_for_wifi, sort_interfaces_by_type
 from app.routers.devices.base import router
 
 @router.get("/{device_id}", response_class=HTMLResponse)
@@ -32,7 +32,7 @@ def view_device(
     if device is None:
         raise HTTPException(status_code=404, detail="Device not found")
 
-    interfaces = crud_interface.list_by_device(db, device_id)
+    interfaces = sort_interfaces_by_type(crud_interface.list_by_device(db, device_id))
     ports = crud_port.list_by_device(db, device_id)
 
     all_devices = crud_device.list_all(db, site.id)

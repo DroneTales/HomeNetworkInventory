@@ -77,7 +77,7 @@ def list_connections(
             _add_entry(c, c.target_port, c.source_port.device, c.source_port, "incoming")
 
     connection_groups.sort(
-        key=lambda g: (g["device"].hostname or "").lower()
+        key=lambda g: (g["device"].human_readable_name or "").lower()
     )
     for group in connection_groups:
         group["connections"].sort(key=lambda e: _natural_key(e["local"].name))
@@ -96,7 +96,7 @@ def list_connections(
         location_groups_by_key[key]["devices"].append({"device": d, "icon": icon})
 
     for g in location_groups:
-        g["devices"].sort(key=lambda x: (x["device"].hostname or "").lower())
+        g["devices"].sort(key=lambda x: (x["device"].human_readable_name or "").lower())
 
     location_groups.sort(
         key=lambda g: (
@@ -137,7 +137,7 @@ def list_connections(
             gateway_groups_by_key[gw]["devices"].append({"device": d, "icon": icon})
 
     for g in gateway_groups:
-        g["devices"].sort(key=lambda x: (x["device"].hostname or "").lower())
+        g["devices"].sort(key=lambda x: (x["device"].human_readable_name or "").lower())
 
     def _gateway_ip_key(value):
         parts = (value or "").split(".")
@@ -169,7 +169,7 @@ def list_connections(
                 "interface": iface,
             })
         if clients:
-            clients.sort(key=lambda c: (c["device"].hostname or "").lower())
+            clients.sort(key=lambda c: (c["device"].human_readable_name or "").lower())
             wireless.append({
                 "wifi": w,
                 "device": w.device,
