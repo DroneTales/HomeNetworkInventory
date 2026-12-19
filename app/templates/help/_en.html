@@ -313,6 +313,16 @@
         <li>The graph itself is derived from data — edges are connections, containers are locations, badges are Wi-Fi roles. Only node positions are user-defined and persistable.</li>
         <li>Only devices of the <strong>current home</strong> are shown.</li>
     </ul>
+
+    <h3 class="h6 mt-3">7.5. Device groups</h3>
+    <p>Devices that are physically one unit (for example a camera and its intercom in a single enclosure) can be grouped on the map. Groups are <strong>visual only</strong>: they are not part of the inventory data of the devices, are not shown anywhere else and are not included in the XLSX/CSV export.</p>
+    <ul>
+        <li><strong>Create a group</strong> — press <strong>Group</strong> in the toolbar, click the devices you want to group, then press <strong>Create group</strong>. The name is optional; the colour is chosen from a palette.</li>
+        <li><strong>Rules</strong> — a group contains at least two devices; all devices must belong to the same location (devices without a location can be grouped as well); a device can belong to one group only.</li>
+        <li><strong>On the map</strong> — the group is shown as a coloured frame with a small label inside its location; the member devices keep their icons, badges and connections.</li>
+        <li><strong>Edit</strong> — click the frame to open its panel: rename the group, change its colour or ungroup the devices.</li>
+        <li><strong>Moving and deleting</strong> — if a device is moved to another location or deleted, it is removed from its group automatically; a group left with fewer than two devices disappears.</li>
+    </ul>
 </section>
 
 <section id="port_forwards" class="mb-4">

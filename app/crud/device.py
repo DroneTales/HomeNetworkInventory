@@ -240,15 +240,21 @@ def update(
     device.device_type_id = device_type_id
     device.vendor_id = vendor_id
     device.model_id = model_id
+    location_changed = device.location_id != location_id
     device.location_id = location_id
     device.is_active = is_active
     db.flush()
+    if location_changed:
+        from app.crud import topology_group as crud_topology_group
+        crud_topology_group.remove_device(db, device_id)
     return device
 
 def delete(db: Session, device_id: int) -> None:
     device = get_by_id(db, device_id)
     if device is None:
         return
+    from app.crud import topology_group as crud_topology_group
+    crud_topology_group.remove_device(db, device_id)
     db.delete(device)
     db.flush()
 
@@ -266,7 +272,11 @@ def move_to_location(
         loc = require_found(db.get(Location, location_id), "Location", field="location_id")
         if loc.site_id != site_id:
             raise ValidationError("Location belongs to another site", field="location_id")
+    location_changed = device.location_id != location_id
     device.location_id = location_id
     db.flush()
+    if location_changed:
+        from app.crud import topology_group as crud_topology_group
+        crud_topology_group.remove_device(db, device_id)
     return device
 

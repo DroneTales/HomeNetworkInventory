@@ -5,7 +5,7 @@
 ![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
 ![Database: SQLite](https://img.shields.io/badge/database-SQLite-003B57)
 ![Platform: Raspberry Pi](https://img.shields.io/badge/platform-Raspberry%20Pi-C51A4A)
-![Version: 0.1.9](https://img.shields.io/badge/version-0.1.9-success)
+![Version: 0.1.10](https://img.shields.io/badge/version-0.1.10-success)
 
 A self-hosted web application for tracking devices on a home network. It stores
 information about devices, their network interfaces, IP addresses, Wi-Fi
@@ -78,9 +78,11 @@ inventory clean and searchable.
   clients per network.
 - **Topology** — an interactive network map built with Cytoscape.js. Locations
   are containers, devices are nodes with their type icons, physical and
-  logical links are edges, and Wi-Fi relations are shown by badges. A click on
-  a device opens a side panel with its ports, interfaces and IP addresses; the
-  layout can be rearranged and saved per home.
+  logical links are edges, and Wi-Fi relations are shown by badges. Devices
+  that are physically one unit can be grouped visually into a coloured frame
+  inside their location (map-only, one group per device). A click on a device
+  opens a side panel with its ports, interfaces and IP addresses; the layout
+  can be rearranged and saved per home.
 - **Reference** — locations, networks, and **IP Ranges** per home, editable by
   any user with `Can edit`. IP Ranges is a free-form notepad of address ranges
   (name, start IP, end IP; ranges must not overlap and are not linked to

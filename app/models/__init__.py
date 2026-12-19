@@ -24,6 +24,7 @@ from app.models.port import Port
 from app.models.port_forward import PortForward
 from app.models.service import Service
 from app.models.site import Site
+from app.models.topology_group import TopologyGroup, TopologyGroupMember
 from app.models.topology_position import TopologyPosition
 from app.models.user import User
 from app.models.user_site import UserSite
@@ -48,6 +49,8 @@ __all__ = [
     "PortForward",
     "Service",
     "Site",
+    "TopologyGroup",
+    "TopologyGroupMember",
     "TopologyPosition",
     "User",
     "UserSite",

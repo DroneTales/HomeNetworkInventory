@@ -106,3 +106,17 @@ VALID_SERVICE_PROTOCOLS = {
     "telnet",
     "vnc",
 }
+
+# Colours offered for visual device groups on the Network Map.
+TOPOLOGY_GROUP_COLORS = {
+    "blue": "#3b82f6",
+    "green": "#22c55e",
+    "amber": "#f59e0b",
+    "red": "#ef4444",
+    "violet": "#a855f7",
+    "cyan": "#06b6d4",
+    "pink": "#ec4899",
+    "lime": "#84cc16",
+}
+TOPOLOGY_GROUP_COLOR_VALUES = set(TOPOLOGY_GROUP_COLORS.values())
+TOPOLOGY_GROUP_DEFAULT_COLOR = TOPOLOGY_GROUP_COLORS["blue"]

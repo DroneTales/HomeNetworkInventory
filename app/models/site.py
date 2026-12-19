@@ -37,6 +37,9 @@ class Site(Base):
         back_populates="site", passive_deletes=True
     )
     devices: Mapped[list["Device"]] = relationship(back_populates="site")
+    topology_groups: Mapped[list["TopologyGroup"]] = relationship(
+        back_populates="site", passive_deletes=True
+    )
     user_sites: Mapped[list["UserSite"]] = relationship(
         back_populates="site", cascade="all, delete-orphan"
     )

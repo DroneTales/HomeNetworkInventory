@@ -21,6 +21,12 @@
             <i class="fa-solid fa-expand me-1"></i>{{ t('topology.btn.fit') }}
         </button>
         {% if current_user.role == 'admin' or current_user.can_edit %}
+        <button type="button" class="btn btn-outline-primary btn-sm" id="topology-group-btn">
+            <i class="fa-solid fa-object-group me-1"></i>{{ t('topology.group.button') }}
+        </button>
+        <button type="button" class="btn btn-primary btn-sm d-none" id="topology-group-create-btn">
+            <i class="fa-solid fa-plus me-1"></i><span id="topology-group-create-label">{{ t('topology.group.create_button') }}</span>
+        </button>
         <button type="button" class="btn btn-primary btn-sm" id="topology-save-btn">
             <i class="fa-solid fa-floppy-disk me-1"></i>{{ t('topology.btn.save') }}
         </button>
@@ -118,6 +124,38 @@
     </div>
 </div>
 
+
+<div class="modal fade" id="topo-group-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa-solid fa-object-group me-2"></i>{{ t('topology.group.modal_title') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" id="topo-group-modal-error" role="alert"></div>
+                <div class="mb-3">
+                    <label for="topo-group-name" class="form-label">{{ t('topology.group.name') }}</label>
+                    <input type="text" class="form-control" id="topo-group-name" maxlength="100" autocomplete="off">
+                </div>
+                <div class="form-label">{{ t('topology.group.color') }}</div>
+                <div class="topo-color-swatches" id="topo-group-colors">
+                    {% for c in group_colors %}
+                    <label class="topo-color-swatch" style="background: {{ c.hex }};" title="{{ c.name }}" data-color="{{ c.hex }}">
+                        <input type="radio" name="topo-group-color" value="{{ c.hex }}"{% if c.hex == group_default_color %} checked{% endif %}>
+                    </label>
+                    {% endfor %}
+                </div>
+                <div class="form-text mt-2">{{ t('topology.group.hint') }}</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ t('common.cancel') }}</button>
+                <button type="button" class="btn btn-primary" id="topo-group-save-btn">{{ t('topology.group.create') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
@@ -129,8 +167,20 @@ window.TOPO_I18N = {
     "topology.section.ports": "{{ t('topology.section.ports') }}",
     "topology.port.none": "{{ t('topology.port.none') }}",
     "topology.ports.empty": "{{ t('topology.ports.empty') }}",
-    "topology.reset.confirm": "{{ t('topology.reset.confirm') }}"
+    "topology.reset.confirm": "{{ t('topology.reset.confirm') }}",
+    "topology.group.button": "{{ t('topology.group.button') }}",
+    "topology.group.cancel_button": "{{ t('topology.group.cancel_button') }}",
+    "topology.group.create_button": "{{ t('topology.group.create_button') }}",
+    "topology.group.error_generic": "{{ t('topology.group.error_generic') }}",
+    "topology.group.title": "{{ t('topology.group.title') }}",
+    "topology.group.field_name": "{{ t('topology.group.field_name') }}",
+    "topology.group.color": "{{ t('topology.group.color') }}",
+    "topology.group.save": "{{ t('topology.group.save') }}",
+    "topology.group.ungroup": "{{ t('topology.group.ungroup') }}",
+    "topology.group.ungroup_confirm": "{{ t('topology.group.ungroup_confirm') }}",
+    "topology.group.members": "{{ t('topology.group.members') }}"
 };
+window.TOPO_GROUP_COLORS = {{ group_colors | tojson }};
 </script>
-<script src="/static/js/topology.js?v=7"></script>
+<script src="/static/js/topology.js?v=9"></script>
 {% endblock %}

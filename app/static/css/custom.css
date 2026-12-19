@@ -825,3 +825,70 @@
         box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
     }
 }
+
+/* Topology: visual device groups (map-only) */
+.topo-color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.topo-color-swatch {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    margin: 0;
+}
+.topo-color-swatch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.topo-color-swatch.active {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3b82f6;
+    border-color: transparent;
+}
+.topo-panel .form-control {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+.topo-panel .form-control:focus {
+    background: #1e293b;
+    border-color: #3b82f6;
+    color: #e2e8f0;
+    box-shadow: none;
+}
+.topo-panel .btn-outline-danger {
+    color: #f87171;
+    border-color: #7f1d1d;
+}
+
+/* Topology: devices inside a group are drawn a little smaller */
+.topo-node-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+}
+.topo-node-sm > i.icon {
+    font-size: 20px;
+}
+.topo-node-sm .topo-badge {
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+}
+.topo-node-sm .topo-badge-wifi,
+.topo-node-sm .topo-badge-wifi-client {
+    top: -4px;
+    right: -4px;
+}
+.topo-node-sm .topo-badge-loop {
+    bottom: -4px;
+    left: -4px;
+}

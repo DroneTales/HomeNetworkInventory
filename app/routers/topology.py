@@ -7,13 +7,19 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy.orm import Session
 
+from app.core.constants import (
+    TOPOLOGY_GROUP_COLORS,
+    TOPOLOGY_GROUP_DEFAULT_COLOR,
+)
 from app.core.deps import require_edit, require_site, require_user
+from app.core.exceptions import ValidationError
 from app.core.templating import render
 from app.crud import device as crud_device
+from app.crud import topology_group as crud_topology_group
 from app.crud import topology_position as crud_pos
 from app.database import get_db
 from app.models.site import Site
@@ -33,6 +39,11 @@ def topology_page(
         "topology/index.html",
         user=user,
         current_site=site,
+        group_colors=[
+            {"name": name, "hex": value}
+            for name, value in TOPOLOGY_GROUP_COLORS.items()
+        ],
+        group_default_color=TOPOLOGY_GROUP_DEFAULT_COLOR,
     )
 
 
@@ -43,6 +54,29 @@ def topology_data(
     site: Site = Depends(require_site),
 ):
     devices = crud_device.list_all(db, site.id)
+    devices_by_id = {d.id: d for d in devices}
+
+    groups_payload: list[dict] = []
+    device_group: dict[int, int] = {}
+    for group in crud_topology_group.list_by_site(db, site.id):
+        member_ids = [m.device_id for m in group.members]
+        if len(member_ids) < 2:
+            continue
+        member_devices = [devices_by_id.get(mid) for mid in member_ids]
+        if any(dev is None for dev in member_devices):
+            continue
+        member_locations = {dev.location_id for dev in member_devices}
+        if len(member_locations) != 1:
+            continue
+        for dev in member_devices:
+            device_group[dev.id] = group.id
+        groups_payload.append({
+            "id": group.id,
+            "name": group.name or "",
+            "color": group.color,
+            "location_id": next(iter(member_locations)),
+            "device_ids": [dev.id for dev in member_devices],
+        })
 
     wifi_broadcaster: dict[int, int] = {}
     wifi_clients: dict[int, set[int]] = {}
@@ -134,6 +168,7 @@ def topology_data(
             "wifi_broadcasters": sorted(device_broadcasters.get(d.id, ())),
             "has_services": len(d.services) > 0,
             "is_active": d.is_active,
+            "group_id": device_group.get(d.id),
         })
 
         for p in d.ports:
@@ -181,6 +216,7 @@ def topology_data(
         "ports": port_nodes,
         "edges": edges,
         "positions": positions,
+        "groups": groups_payload,
     })
 
 @router.post("/positions")
@@ -206,3 +242,79 @@ def reset_positions(
     deleted = crud_pos.clear_site(db, site.id)
     db.commit()
     return JSONResponse({"ok": True, "deleted": deleted})
+
+@router.post("/groups")
+async def create_group(
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_edit),
+    site: Site = Depends(require_site),
+):
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "error": "Invalid request"}, status_code=400)
+    if not isinstance(payload, dict):
+        return JSONResponse({"ok": False, "error": "Invalid request"}, status_code=400)
+
+    try:
+        group = crud_topology_group.create(
+            db,
+            site_id=site.id,
+            device_ids=payload.get("device_ids") or [],
+            name=payload.get("name"),
+            color=payload.get("color"),
+        )
+        db.commit()
+    except ValidationError as e:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": e.message}, status_code=400)
+    return JSONResponse({"ok": True, "group": crud_topology_group.describe(db, group)})
+
+
+@router.post("/groups/{group_id}")
+async def update_group(
+    group_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_edit),
+    site: Site = Depends(require_site),
+):
+    group = crud_topology_group.get_by_id(db, group_id, site_id=site.id)
+    if group is None:
+        raise HTTPException(status_code=404, detail="Group not found")
+
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "error": "Invalid request"}, status_code=400)
+    if not isinstance(payload, dict):
+        return JSONResponse({"ok": False, "error": "Invalid request"}, status_code=400)
+
+    try:
+        group = crud_topology_group.update(
+            db,
+            group_id=group_id,
+            name=payload.get("name"),
+            color=payload.get("color"),
+        )
+        db.commit()
+    except ValidationError as e:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": e.message}, status_code=400)
+    return JSONResponse({"ok": True, "group": crud_topology_group.describe(db, group)})
+
+
+@router.delete("/groups/{group_id}")
+def delete_group(
+    group_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_edit),
+    site: Site = Depends(require_site),
+):
+    group = crud_topology_group.get_by_id(db, group_id, site_id=site.id)
+    if group is None:
+        raise HTTPException(status_code=404, detail="Group not found")
+    crud_topology_group.delete(db, group_id)
+    db.commit()
+    return JSONResponse({"ok": True})
