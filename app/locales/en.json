@@ -267,7 +267,7 @@
   "sites.list.empty_admin": "No homes yet. Click \"Add home\" to create the first one.",
   "sites.list.empty_user": "You have no homes assigned. Please contact the administrator.",
   "sites.list.enter": "Enter",
-  "sites.list.confirm_delete": "Delete home \"{0}\"? Only possible if it is empty.",
+  "sites.list.confirm_delete": "Delete home \"{0}\"? It can be deleted only if it has no devices; its reference data and map layout will be removed with it.",
   "sites.form.title.edit": "Edit home",
   "sites.form.title.new": "New home",
   "sites.form.back": "Back to homes",

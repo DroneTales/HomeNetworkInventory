@@ -12,8 +12,6 @@ from sqlalchemy.orm import Session
 from app.core.exceptions import ValidationError
 from app.core.validation import require_found
 from app.models.device import Device
-from app.models.location import Location
-from app.models.network import Network
 from app.models.site import Site
 from app.models.user import User
 from app.models.user_site import UserSite
@@ -97,11 +95,12 @@ def clear_photo(db: Session, site_id: int) -> Site:
     return site
 
 def is_empty(db: Session, site_id: int) -> bool:
-    for model in (Device, Location, Network):
-        count = db.query(model).filter(model.site_id == site_id).count()
-        if count > 0:
-            return False
-    return True
+    """A home can be deleted when it has no devices.
+
+    Reference data (locations, networks, IP ranges), the map layout and user
+    assignments are removed together with the home by the foreign key cascade.
+    """
+    return db.query(Device).filter(Device.site_id == site_id).count() == 0
 
 def delete(db: Session, site_id: int) -> None:
     site = get_by_id(db, site_id)
@@ -110,8 +109,8 @@ def delete(db: Session, site_id: int) -> None:
 
     if not is_empty(db, site_id):
         raise ValidationError(
-            "Cannot delete: home is not empty. "
-            "Remove or move devices, locations, and networks first.",
+            "Cannot delete: home contains devices. "
+            "Remove or move its devices first.",
             field="id",
         )
 

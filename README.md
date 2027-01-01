@@ -5,7 +5,7 @@
 ![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
 ![Database: SQLite](https://img.shields.io/badge/database-SQLite-003B57)
 ![Platform: Raspberry Pi](https://img.shields.io/badge/platform-Raspberry%20Pi-C51A4A)
-![Version: 0.1.10](https://img.shields.io/badge/version-0.1.10-success)
+![Version: 0.1.11](https://img.shields.io/badge/version-0.1.11-success)
 
 A self-hosted web application for tracking devices on a home network. It stores
 information about devices, their network interfaces, IP addresses, Wi-Fi
@@ -29,7 +29,8 @@ inventory clean and searchable.
   - Home cards with optional photo and address
   - Admin-only creation, editing, and deletion
   - Per-user assignment
-  - Delete a home only when it is empty
+  - Delete a home when it has no devices (its reference data and map layout
+    are removed with it)
 - **Devices** — full inventory with a colour-coded device page:
   - basic info (hostname, human-readable name, description, type, vendor,
     model, location, active flag)

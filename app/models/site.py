@@ -31,15 +31,21 @@ class Site(Base):
         DateTime, nullable=False, server_default=func.now(), onupdate=func.now()
     )
 
-    locations: Mapped[list["Location"]] = relationship(back_populates="site")
-    networks: Mapped[list["Network"]] = relationship(back_populates="site")
-    ip_ranges: Mapped[list["IpRange"]] = relationship(
-        back_populates="site", passive_deletes=True
+    locations: Mapped[list["Location"]] = relationship(
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
     )
-    devices: Mapped[list["Device"]] = relationship(back_populates="site")
+    networks: Mapped[list["Network"]] = relationship(
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
+    )
+    ip_ranges: Mapped[list["IpRange"]] = relationship(
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
+    )
+    devices: Mapped[list["Device"]] = relationship(
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
+    )
     topology_groups: Mapped[list["TopologyGroup"]] = relationship(
-        back_populates="site", passive_deletes=True
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
     )
     user_sites: Mapped[list["UserSite"]] = relationship(
-        back_populates="site", cascade="all, delete-orphan"
+        back_populates="site", cascade="all, delete-orphan", passive_deletes=True
     )
